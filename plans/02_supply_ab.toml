@@ -1,0 +1,40 @@
+# =====================================================================
+# 02  MAINS vs BATTERY - is battery power worse, with nothing else changed?
+# Runs mains, battery, mains, battery (repeat = 2), 5 min each, device
+# clamped. The pause stages stop and wait while you swap the supply.
+# Run:  python -m blelab run plans/02_supply_ab.toml       (about 25 min)
+# =====================================================================
+
+name = "supply-ab"
+description = "Mains vs battery, device clamped in a fixed position, idle"
+repeat = 2                    # run the whole list of stages twice: A B A B
+
+[device]
+name = "MY-DEVICE"
+
+[alerts]
+stall_extra_events = 4        # beep when a read misses 4+ connection events in a row
+beep = true
+
+[[stage]]
+name = "mains, still"
+type = "continuous"
+duration_s = 300
+instructions = "Device on the mains adapter, clamped. Don't touch it or the cables."
+labels = { supply = "mains" } # labels group stages in the report's 'Compare by label'
+
+[[stage]]
+name = "swap to battery"
+type = "pause"                # no measuring - waits for you to press Enter
+instructions = "Switch to battery WITHOUT moving the device, then press Enter."
+
+[[stage]]
+name = "battery, still"
+type = "continuous"
+duration_s = 300
+labels = { supply = "battery" }
+
+[[stage]]
+name = "swap to mains"
+type = "pause"
+instructions = "Switch back to mains WITHOUT moving the device, then press Enter."

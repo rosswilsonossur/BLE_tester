@@ -1,0 +1,15 @@
+# blelab test plan, made with the plan builder on 18 Dec 2026.
+# Durations are in seconds. Edit freely; lines starting with # are comments.
+
+name = "quick-check"
+description = "Idle check on the bench"
+
+[device]
+name = "TP357S (3937)"
+
+[[stage]]
+name = "bench idle"
+type = "continuous"
+duration_s = 300   # 5m
+instructions = "Device on the bench 1 m from the laptop. Don't touch it."
+labels = { supply = "battery", condition = "bench", distance_m = 1 }

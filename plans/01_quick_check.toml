@@ -1,0 +1,24 @@
+# =====================================================================
+# 01  QUICK CHECK - the simplest possible plan. Start here.
+# Run:  python -m blelab run plans/01_quick_check.toml
+# =====================================================================
+#
+# HOW A PLAN FILE WORKS
+#   key = value          a setting. Text goes in "quotes", numbers do not.
+#   [section]            a group of settings (device, probe, alerts...)
+#   [[stage]]            one test step. Repeat the block for more steps;
+#                        they run top to bottom.
+#   # anything           a comment - ignored. Use it for your own notes.
+#   Durations are in seconds (300 = 5 minutes, 1800 = 30 minutes).
+
+name = "quick-check"                          # used in the session folder name
+description = "5 minute idle check on the bench"
+
+[device]
+name = "MY-DEVICE"                            # exactly as 'python -m blelab scan' shows it
+
+[[stage]]
+name = "bench idle"                           # shown on screen and in the report
+type = "continuous"                           # connect and hold the link
+duration_s = 300
+instructions = "Device on the bench about 1 m from the laptop. Don't touch it."

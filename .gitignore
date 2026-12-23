@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.csv
+sessions/
+*_report.html
+captures/
+*.pcap
+*.pcapng
+examples/example_report_20*.html

@@ -1,0 +1,15 @@
+# blelab test plan, made with the plan builder on 18 Dec 2026.
+# Durations are in seconds. Edit freely; lines starting with # are comments.
+
+name = "signal-check"
+description = "Advertisement-only signal check"
+
+[device]
+name = "TP357S (3937)"
+
+[[stage]]
+name = "signal check"
+type = "rssi"
+duration_s = 120   # 2m
+instructions = "Do not connect to the device during this stage."
+labels = { position = "bench" }

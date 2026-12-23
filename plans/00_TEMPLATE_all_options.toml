@@ -1,0 +1,38 @@
+# =====================================================================
+# TEMPLATE - every setting with its default. Copy, delete what you don't need.
+# =====================================================================
+
+name = "my-test"              # session folder name (letters, numbers, - and _)
+description = ""              # one line, shown in the report
+operator = ""                 # blank = your Windows login name
+repeat = 1                    # run the stage list this many times
+
+[device]
+name = "MY-DEVICE"            # advertised name ...
+# address = "AA:BB:CC:DD:EE:FF"   # ... or the address instead (not both)
+
+[probe]                       # the once-a-second test read
+interval_s = 1.0              # seconds between reads
+timeout_s = 3.0               # a read slower than this counts as failed
+characteristic = ""           # blank = automatic (Device Name etc.); or a UUID
+subscribe = true              # enable notifications; false if that changes device behaviour
+
+[alerts]
+stall_extra_events = 4        # beep when a read misses this many connection events
+beep = true
+
+[options]
+scan_while_connected = false  # listen for adverts while connected (detects resets)
+
+# ---- stages: one [[stage]] block per step -------------------------------
+[[stage]]
+name = "my stage"             # required
+type = "continuous"           # continuous | cycle | rssi | pause
+duration_s = 300              # required except for pause; the clock starts once connected
+instructions = ""             # shown before the stage starts
+wait = true                   # wait for Enter before starting (false = start straight away)
+labels = { supply = "battery", condition = "bench" }   # any key = value pairs you like
+
+# cycle stages also use:
+# connect_s = 60              # time connected per cycle
+# listen_s = 10               # time listening to adverts per cycle

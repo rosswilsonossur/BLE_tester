@@ -1,0 +1,57 @@
+# =====================================================================
+# 04  ARM POSITIONS - how much signal does each pose cost?
+# Adverts only (no connection): 1 minute per pose at a fixed 1.5 m.
+# Hold each pose still for the whole minute.
+# Run:  python -m blelab run plans/04_arm_positions_rssi.toml   (about 10 min)
+# =====================================================================
+
+name = "arm-positions"
+description = "Advert RSSI per arm pose, battery, 1.5 m, laptop fixed"
+
+[device]
+name = "MY-DEVICE"
+
+# 'rssi' stages only listen. The device must not be connected to anything
+# else (it stops advertising when connected).
+
+[[stage]]
+name = "reference: on table"
+type = "rssi"
+duration_s = 60
+instructions = "Device off the arm, on the table 1.5 m from the laptop."
+labels = { pose = "table" }
+
+[[stage]]
+name = "arm at side"
+type = "rssi"
+duration_s = 60
+instructions = "Fitted. Stand 1.5 m away facing the laptop, arm hanging at your side."
+labels = { pose = "at side" }
+
+[[stage]]
+name = "arm raised forward"
+type = "rssi"
+duration_s = 60
+instructions = "Arm raised in front, device towards the laptop."
+labels = { pose = "raised forward" }
+
+[[stage]]
+name = "arm across body"
+type = "rssi"
+duration_s = 60
+instructions = "Forearm across your chest."
+labels = { pose = "across body" }
+
+[[stage]]
+name = "turned away"
+type = "rssi"
+duration_s = 60
+instructions = "Same spot, turn your back to the laptop, arm at your side."
+labels = { pose = "turned away" }
+
+[[stage]]
+name = "hand over device"
+type = "rssi"
+duration_s = 60
+instructions = "Other hand covering the device."
+labels = { pose = "hand over" }

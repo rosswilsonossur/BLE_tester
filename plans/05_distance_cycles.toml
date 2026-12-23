@@ -1,0 +1,40 @@
+# =====================================================================
+# 05  DISTANCE MAP - link quality against signal strength.
+# 'cycle' stages repeat: listen to adverts 10 s, connect 60 s, disconnect.
+# Each cycle gives one paired point (RSSI vs delayed reads) for the
+# report's cycle scatter. Device on battery, still, laptop fixed.
+# Run:  python -m blelab run plans/05_distance_cycles.toml   (about 20 min)
+# =====================================================================
+
+name = "distance-cycles"
+description = "Connect/disconnect cycles at 1, 3 and 5 m, battery, still"
+
+[device]
+name = "MY-DEVICE"
+
+[[stage]]
+name = "1 m"
+type = "cycle"
+duration_s = 360              # about 5 cycles of 70 s
+connect_s = 60                # stay connected 60 s per cycle
+listen_s = 10                 # then listen to adverts 10 s
+instructions = "Device on a stand 1 m from the laptop."
+labels = { supply = "battery", distance_m = 1 }
+
+[[stage]]
+name = "3 m"
+type = "cycle"
+duration_s = 360
+connect_s = 60
+listen_s = 10
+instructions = "Move the stand to 3 m. Same height and orientation."
+labels = { supply = "battery", distance_m = 3 }
+
+[[stage]]
+name = "5 m"
+type = "cycle"
+duration_s = 360
+connect_s = 60
+listen_s = 10
+instructions = "Move the stand to 5 m. Same height and orientation."
+labels = { supply = "battery", distance_m = 5 }

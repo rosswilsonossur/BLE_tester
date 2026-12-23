@@ -1,0 +1,25 @@
+# =====================================================================
+# 06  OVERNIGHT SOAK - long unattended run to count rare drops.
+# 8 hours continuous, no prompts. Plug the laptop in and set Windows to
+# never sleep (sleep periods are flagged and make results unreliable).
+# Run:  python -m blelab run plans/06_overnight_soak.toml --no-wait
+# =====================================================================
+
+name = "overnight-soak"
+description = "8 h continuous, battery-powered device on the bench at 2 m"
+
+[device]
+name = "MY-DEVICE"
+
+[alerts]
+beep = false                  # nobody is listening overnight
+
+[options]
+scan_while_connected = true   # spots the device advertising while 'connected' (it reset)
+
+[[stage]]
+name = "soak 8 h"
+type = "continuous"
+duration_s = 28800            # 8 h. A full battery must last this long - or use mains.
+wait = false                  # start immediately, don't wait for Enter
+labels = { supply = "battery", condition = "bench", distance_m = 2 }
